@@ -3,6 +3,7 @@
 #  SPDX-License-Identifier: Apache-2.0
 
 FROM node:24.4.1 AS build
+ARG PORT=8080
 
 WORKDIR /usr/local/apps/citrineos
 
@@ -12,6 +13,8 @@ RUN npm run install-all && npm run build
 # The final stage, which copies built files and prepares the run environment
 # Using a slim image to reduce the final image size
 FROM node:24.4.1-slim
+ARG PORT=8080
+ENV PORT=${PORT}
 COPY --from=build /usr/local/apps/citrineos /usr/local/apps/citrineos
 
 WORKDIR /usr/local/apps/citrineos
